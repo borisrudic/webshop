@@ -1,8 +1,8 @@
 {
-  "name": "maturski-backend",
+  "name": "webshop-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "WebShop API for the Maturski graduation project",
+  "description": "WebShop API for product inventory, accounts and sales",
   "main": "app.js",
   "scripts": {
     "test": "node --test",
@@ -10,7 +10,7 @@
     "seed:products": "node ./seeders/productSeeder.js",
     "test:postgres": "node --test integration/postgres.js"
   },
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "bcrypt": "^5.1.0",
     "cors": "^2.8.5",

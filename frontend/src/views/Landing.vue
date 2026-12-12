@@ -1,6 +1,6 @@
 <template>
     <div class="landing">
-        <p>Maturski rad</p>
+        <p>WebShop</p>
         <div class="auth-options">
             <router-link class="login" to="/login">Loginuj se</router-link>
             <router-link class="register" to="/register">Registruj se</router-link>

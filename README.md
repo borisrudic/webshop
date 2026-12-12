@@ -1,8 +1,8 @@
 # WebShop
 
-A Serbian-language storefront and inventory dashboard built as a high school graduation project (*maturski rad*). Customers can search the catalog, filter by category, sort by price and buy one item at a time. The dashboard shows stock levels, purchases, restocks and sales revenue in Serbian dinars (RSD).
+WebShop is a full-stack e-commerce app with a storefront and an inventory dashboard. Customers can search products, filter by category, sort by price and buy one unit at a time. Store owners can adjust stock, review purchases and restocks, and track sales revenue.
 
-This is a local demo. A purchase updates inventory and records a sale. No payment is collected.
+Purchases are simulated. Each purchase updates inventory and records a sale without collecting payment.
 
 | Directory | Stack |
 | --- | --- |
@@ -23,10 +23,10 @@ cp -n backend/.env.example backend/.env
 
 ### 2. Set up PostgreSQL
 
-Create an empty database called `maturski` with your PostgreSQL client. If the command-line tools are on your PATH, you can run the following command.
+Create an empty database called `webshop` with your PostgreSQL client. If the command-line tools are on your PATH, you can run the following command.
 
 ```bash
-createdb -h localhost -U postgres maturski
+createdb -h localhost -U postgres webshop
 ```
 
 Edit `DATABASE_URL` in `backend/.env` to match your PostgreSQL username, password, host and database. URL-encode any special characters in the password. The database user needs permission to create tables.
@@ -48,17 +48,17 @@ In a second terminal, run the following command from the repository root.
 npm run dev --prefix frontend
 ```
 
-Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Choose **Registruj se** to create an account, sign in, and select **Kupi proizvod** on an in-stock product. Refresh the page to see the updated quantity.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Create an account, sign in and buy an in-stock product. Refresh the page to see the updated quantity.
 
 ## Try the admin dashboard
 
-All new accounts start as customers. Register a second account for the dashboard. Run this SQL in your local `maturski` database, replacing the example email with the address you registered.
+All new accounts start as customers. Register a second account for the dashboard. Run this SQL in your local `webshop` database, replacing the example email with the address you registered.
 
 ```sql
 UPDATE "Users" SET "isAdmin" = true WHERE email = 'owner@example.com';
 ```
 
-Sign out and back in with that account. Use **Dodaj Proizvod** or **Ukloni Proizvod** to change stock by one unit.
+Sign out and back in with that account. Use the dashboard controls to increase or decrease a product’s stock by one unit.
 
 ## Configuration
 
@@ -86,4 +86,8 @@ npm run build --prefix frontend
 
 The API tests exercise registration, login, permissions and stock updates with mocked database operations. The frontend build writes to `frontend/dist/`.
 
-[GitHub Actions](.github/workflows/ci.yml) also seeds a fresh PostgreSQL 16 database and tests two simultaneous purchases of the last unit. To repeat this check locally, set `DATABASE_URL` in your shell to a dedicated empty database named `maturski_test`, run the seed command once, then run `npm run test:postgres --prefix backend`. This test writes users, inventory and sales records.
+[GitHub Actions](.github/workflows/ci.yml) also seeds a fresh PostgreSQL 16 database and tests two simultaneous purchases of the last unit. The [integration test](backend/integration/postgres.js) uses a dedicated test database and writes sample users, inventory and sales records.
+
+## License
+
+WebShop is available under the [MIT License](LICENSE).

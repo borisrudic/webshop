@@ -21,7 +21,7 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Local school papers and the original static prototype
+# Local documents and the original static prototype
 /*.docx
 /*.pdf
 /kupacPocetna.html
