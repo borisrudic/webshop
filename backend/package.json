@@ -1,0 +1,27 @@
+{
+  "name": "maturski-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebShop API for the Maturski graduation project",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node app.js",
+    "seed:products": "node ./seeders/productSeeder.js",
+    "test:postgres": "node --test integration/postgres.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "pg": "^8.11.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.31.1"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.0.1"
+  }
+}
